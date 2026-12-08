@@ -26,72 +26,112 @@ from sympy.parsing.sympy_parser import (
 )
 
 # ------------------------------------------------------------------ theme
-NAVY, NEWTON_C, FIXED_C, GOLD = "#1B2A41", "#E4572E", "#12A4A4", "#F5B700"
-GREEN, PURPLE, GREY = "#2E9E5B", "#7B5EA7", "#8A94A6"
+NAVY, NEWTON_C, FIXED_C, GOLD = "#0B2B22", "#D9622B", "#0B6B50", "#E0A526"
+GREEN, PURPLE, GREY = "#0B6B50", "#6B5B95", "#7C8C85"
 COLORS = {"Newton-Raphson": NEWTON_C, "Fixed-point": FIXED_C}
 
 CSS = """
 <style>
-.block-container {padding-top: 1.4rem; max-width: 1250px;}
-.hero {background: linear-gradient(120deg,#1B2A41 0%,#2F4B63 55%,#12A4A4 100%); color:#fff;
-       padding: 26px 32px; border-radius: 18px; margin-bottom: 14px;}
-.hero h1 {color:#fff; margin:0 0 4px 0; font-size: 2.1rem; padding:0;}
-.hero p {color:#E6F1F5; margin:0; font-size:1.02rem;}
-.hero .chip {display:inline-block; background:rgba(255,255,255,.16); color:#fff; border-radius:20px;
-             padding:3px 12px; margin:10px 8px 0 0; font-size:.85rem;}
-.card {background:#fff; color:#1B2A41; border-radius:14px; padding:16px 18px; border:1px solid #E3E8EF;
-       box-shadow:0 2px 8px rgba(27,42,65,.07); height:100%; margin-bottom:8px;}
-.card h4 {margin:0 0 6px 0; color:#1B2A41; font-size:1.08rem;}
-.card.newton {border-top:6px solid #E4572E;}
-.card.fixed {border-top:6px solid #12A4A4;}
-.card.gold {border-top:6px solid #F5B700;}
-.card .big {font-size:1.9rem; font-weight:700; line-height:1.15;}
-.card .lbl {font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:#6B778C;}
-.stephead {display:flex; align-items:center; margin: 18px 0 6px 0; font-size:1.18rem; font-weight:700;}
-.stepno {display:inline-flex; align-items:center; justify-content:center; background:#F5B700; color:#1B2A41;
-         border-radius:50%; width:32px; height:32px; font-weight:800; margin-right:10px;}
-.tip, .analogy, .warn, .good {padding:10px 14px; border-radius:10px; margin:8px 0; color:#1B2A41; font-size:.96rem;}
-.tip {background:#FFF8E1; border-left:5px solid #F5B700;}
-.analogy {background:#E8F6F6; border-left:5px solid #12A4A4;}
-.warn {background:#FDECE8; border-left:5px solid #E4572E;}
-.good {background:#E9F7EF; border-left:5px solid #2E9E5B;}
-.chip2 {display:inline-block; border-radius:14px; padding:2px 10px; font-size:.8rem; font-weight:600; margin-right:6px;}
-.c-min {background:#DDF3E7; color:#1E6B3E;} .c-max {background:#EDE6F7; color:#553A84;}
-.c-flat {background:#ECEFF3; color:#4A5568;} .c-ok {background:#DDF3E7; color:#1E6B3E;}
-.c-bad {background:#FBE0DA; color:#9B2C13;} .c-win {background:#FFF0C2; color:#7A5A00;}
-.eq {font-family: ui-monospace, Menlo, Consolas, monospace; background:#F1F4F8; color:#1B2A41;
-     padding:2px 7px; border-radius:6px; font-size:.92rem;}
+:root {--ink:#0B2B22; --muted:#53655E; --line:#D5E5DD; --bg:#F1F8F5; --green:#0B4F3A; --green2:#0B6B50;
+       --peach:#FBE3D2; --mint:#CDEBDD; --orange:#D9622B; --gold:#E0A526;}
+.stApp {background: var(--bg); color: var(--ink);}
+header[data-testid="stHeader"] {background: transparent;}
+#MainMenu, .stDeployButton, footer {visibility: hidden;}
+.block-container {padding-top: 0.6rem; max-width: 1120px;}
+html, body, [class*="css"], .stMarkdown, label, p, li, td, th {color: var(--ink);}
+h1, h2, h3, h4 {color: var(--ink); letter-spacing: -0.01em;}
+h3 {font-size: 1.45rem !important; margin-top: 1.4rem !important; padding-bottom: .2rem;}
+h4 {font-size: 1.1rem !important;}
+/* top bar + title block */
+.topbar {display:flex; align-items:center; justify-content:space-between; padding: 10px 0 14px 0; border-bottom:1px solid var(--line);}
+.brand {display:flex; align-items:center; gap:12px;}
+.logo {width:40px; height:40px; background:var(--green); border-radius:10px; display:flex; align-items:center; justify-content:center;}
+.brand b {display:block; font-size:.98rem; line-height:1.15;} .brand span {font-size:.8rem; color:var(--muted);}
+.status {font-size:.85rem; color:var(--muted);} .status i {display:inline-block; width:8px; height:8px; border-radius:50%;
+        background:var(--green2); margin-right:7px;}
+.eyebrow {margin-top:34px; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600;}
+.eyebrow em {color:var(--gold); font-style:normal; margin-right:6px;}
+.ttl {font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; font-size:3.4rem;
+      font-weight:400; line-height:1.05; margin:10px 0 12px 0; color:var(--ink);}
+.sub {font-size:1.08rem; color:var(--muted); max-width:640px; line-height:1.5;}
+.sub b {color:var(--ink);}
+.pill {display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:8px;
+       padding:8px 14px; font-size:.85rem; color:var(--muted);}
+.guide-h {margin:30px 0 14px 0; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600;}
+.gstep {display:flex; gap:14px; align-items:flex-start; margin-bottom:6px;}
+.gnum {flex:0 0 30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.9rem;}
+.g1 {background:var(--green); color:#fff;} .g2 {background:var(--peach); color:#8A4B1E;} .g3 {background:var(--mint); color:var(--green);}
+.gstep b {display:block; font-size:.98rem;} .gstep span {font-size:.82rem; color:var(--muted);}
+.rule {border:0; border-top:1px solid var(--line); margin: 22px 0 6px 0;}
+/* cards */
+.card {background:#fff; color:var(--ink); border-radius:12px; padding:16px 18px; border:1px solid var(--line);
+       height:100%; margin-bottom:8px;}
+.card h4 {margin:0 0 6px 0; color:var(--ink); font-size:1.05rem;}
+.card.newton {border-top:4px solid var(--orange);} .card.fixed {border-top:4px solid var(--green2);}
+.card.gold {border-top:4px solid var(--gold);}
+.card .big {font-size:1.7rem; font-weight:700; line-height:1.15;}
+.card .lbl {font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); font-weight:600;}
+/* section headers inside tabs */
+.stephead {display:flex; align-items:center; margin: 30px 0 10px 0; padding-top:18px; border-top:1px solid var(--line);
+           font-size:1.25rem; font-weight:700;}
+.stepno {display:inline-flex; align-items:center; justify-content:center; background:var(--green); color:#fff;
+         border-radius:50%; width:28px; height:28px; font-weight:700; font-size:.85rem; margin-right:12px;}
+/* notes */
+.tip, .analogy, .warn, .good {padding:11px 15px; border-radius:10px; margin:8px 0; color:var(--ink); font-size:.93rem; line-height:1.5;}
+.tip {background:#fff; border:1px solid var(--line); border-left:4px solid var(--gold);}
+.analogy {background:#E6F3EC; border:1px solid #CFE6DA; border-left:4px solid var(--green2);}
+.warn {background:#FCEFE6; border:1px solid #F4D7C3; border-left:4px solid var(--orange);}
+.good {background:#E3F4EA; border:1px solid #C9E7D6; border-left:4px solid var(--green);}
+.chip2 {display:inline-block; border-radius:999px; padding:2px 10px; font-size:.76rem; font-weight:600; margin-right:6px;}
+.c-min {background:#DAF0E5; color:#0B5A40;} .c-max {background:#ECE7F5; color:#4F4180;}
+.c-flat {background:#ECF1EE; color:#4A5A54;} .c-ok {background:#DAF0E5; color:#0B5A40;}
+.c-bad {background:#FBE3D6; color:#9B3C12;} .c-win {background:#FBEFC8; color:#7A5A00;}
+.eq {font-family: ui-monospace, Menlo, Consolas, monospace; background:#EAF3EE; color:var(--ink);
+     padding:1px 6px; border-radius:5px; font-size:.9rem;}
+/* widgets */
+.stTabs [data-baseweb="tab-list"] {gap: 6px; border-bottom: 1px solid var(--line);}
+.stTabs [data-baseweb="tab"] {height: 44px; padding: 0 14px; color: var(--muted); font-weight:600;}
+.stTabs [aria-selected="true"] {color: var(--green) !important;}
+.stTabs [data-baseweb="tab-highlight"] {background: var(--green) !important;}
+[data-baseweb="input"], [data-baseweb="select"] > div, [data-baseweb="base-input"] {background:#fff !important; border-radius:8px !important;}
+[data-baseweb="input"] input {color: var(--ink) !important;}
+div[data-testid="stPlotlyChart"], div[data-testid="stDataFrame"] {background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px;}
+.stDownloadButton button, .stButton button {background:var(--green); color:#fff; border:0; border-radius:8px; font-weight:600;}
+.stDownloadButton button:hover, .stButton button:hover {background:var(--green2); color:#fff;}
+.stDownloadButton button p, .stButton button p {color:#fff;}
+details {background:#fff; border:1px solid var(--line) !important; border-radius:10px !important;}
+[data-testid="stSegmentedControl"] button[aria-checked="true"], [data-testid="stSegmentedControl"] button[aria-pressed="true"] {background: var(--green) !important; color:#fff !important;}
 </style>
 """
 
 # --------------------------------------------------------------- presets
 PRESETS = {
-    "📦 Cheapest soup can": dict(
+    "Cheapest soup can": dict(
         expr="2*pi*x^2 + 2000/x", a=1.0, b=15.0, x0=3.0, alpha=0.01, goal="Minimum",
         xname="radius r (cm)", yname="metal used (cm²)",
         story="A can must hold 1 litre (1000 cm³). A fat can wastes metal on the lid, a tall skinny can wastes it on "
               "the side. Somewhere in between is the radius that uses the <b>least metal</b>."),
-    "💰 Best production for profit": dict(
+    "Best production for profit": dict(
         expr="-0.02*x^3 + 3*x^2 - 50*x - 200", a=0.0, b=120.0, x0=70.0, alpha=0.1, goal="Maximum",
         xname="units produced", yname="profit ($)",
         story="Making more units earns more, until crowded machines and overtime eat the gains. "
               "Where is profit <b>highest</b>?"),
-    "🏀 Highest point of a thrown ball": dict(
+    "Highest point of a thrown ball": dict(
         expr="-4.9*x^2 + 20*x + 1.5", a=0.0, b=5.0, x0=0.5, alpha=0.05, goal="Maximum",
         xname="time t (s)", yname="height (m)",
         story="A ball leaves your hand 1.5 m up at 20 m/s. At what moment is it at its <b>peak</b>? "
               "(A pure parabola, so watch Newton solve it in a single jump.)"),
-    "⛰️ Two valleys (start point matters)": dict(
+    "Two valleys (start point matters)": dict(
         expr="x^4 - 4*x^2 + x", a=-3.0, b=3.0, x0=2.0, alpha=0.02, goal="Minimum",
         xname="x", yname="f(x)",
         story="A landscape with <b>two valleys</b> and a hill between them. Which valley you land in depends on "
               "where you start. Try x₀ = -2, then x₀ = 0.8."),
-    "🌊 Wavy curve": dict(
+    "Wavy curve": dict(
         expr="cos(x) + x^2/10", a=-5.0, b=5.0, x0=2.0, alpha=0.2, goal="Minimum",
         xname="x", yname="f(x)",
         story="A wave riding on a bowl: it has a hill at the centre and valleys on either side. "
               "A good test for functions that are not polynomials."),
-    "✏️ My own function": dict(
+    "My own function": dict(
         expr="x^4 - 3*x^3 + 2", a=-2.0, b=4.0, x0=3.0, alpha=0.02, goal="Minimum",
         xname="x", yname="f(x)",
         story="Type any formula (or polynomial coefficients) below. Try things like <span class='eq'>sin(x) + x^2/5</span> "
@@ -269,9 +309,11 @@ def find_stationary(f1_np, f1, f2, f, a, b, n=3000):
 def style(fig, xt, yt, h=430):
     fig.update_layout(
         template="plotly_white", height=h, margin=dict(l=10, r=10, t=30, b=10),
-        legend=dict(orientation="h", y=1.13, x=0), font=dict(color=NAVY, size=13),
+        legend=dict(orientation="h", y=1.13, x=0), font=dict(color=NAVY, size=13, family="Inter, Segoe UI, Helvetica, Arial, sans-serif"),
         paper_bgcolor="white", plot_bgcolor="white", xaxis_title=xt, yaxis_title=yt, hovermode="closest",
     )
+    fig.update_xaxes(gridcolor="#E3EDE7", zerolinecolor="#C9D9D0")
+    fig.update_yaxes(gridcolor="#E3EDE7", zerolinecolor="#C9D9D0")
     return fig
 
 
@@ -381,7 +423,7 @@ def explain_step(run, k, alpha, maximize, goal_word, xname):
                  else "<b>hill-shaped</b> (curving down), so Newton aims for the <b>top of the hill</b>")
         warn = ""
         if (d2 > 0 and goal_word == "maximum") or (d2 < 0 and goal_word == "minimum"):
-            warn = (f"<br>⚠️ You want a {goal_word}, but the ground here is {'bowl' if d2 > 0 else 'hill'}-shaped, "
+            warn = (f"<br>Caution: You want a {goal_word}, but the ground here is {'bowl' if d2 > 0 else 'hill'}-shaped, "
                     "so this jump heads for the wrong kind of flat spot. This is Newton's classic trap.")
         return (f"<b>Iteration {n}.</b> At {xname} = <span class='eq'>{fmt(x)}</span> the height is {fmt(fx)}. "
                 f"The slope is <span class='eq'>{fmt(d1)}</span>, meaning the ground {slope_txt}. "
@@ -481,7 +523,7 @@ def build_report(c):
             f"{fmt(d2)}, so it is a **{KIND_TXT[kind]}**.")
         want = "min" if c["goal"] == "Minimum" else "max"
         if r["code"] == "converged" and kind in ("min", "max") and kind != want:
-            found.append(f"⚠️ {r['name']} converged to a {KIND_TXT[kind]}, but you asked for a {goal_word}. "
+            found.append(f"Caution: {r['name']} converged to a {KIND_TXT[kind]}, but you asked for a {goal_word}. "
                          "Try a different starting guess or use the marked valleys/hill tops as a guide.")
     sections.append(("3. What each method found", found))
 
@@ -521,10 +563,10 @@ def build_report(c):
         r0 = conv[0]
         fr = c["fm"](r0["xstar"])
         if abs(fr - best["fx"]) <= 1e-6 * (1 + abs(best["fx"])):
-            trust.append(f"✅ The result matches the best {goal_word} we can find in [{fmt(c['a'])}, {fmt(c['b'])}] "
+            trust.append(f"Verified: The result matches the best {goal_word} we can find in [{fmt(c['a'])}, {fmt(c['b'])}] "
                          f"(an independent scan of the whole interval agrees).")
         else:
-            trust.append(f"⚠️ A better {goal_word} exists in your interval: f = {fmt(best['fx'])} at {xn} = {fmt(best['x'])} "
+            trust.append(f"Caution: A better {goal_word} exists in your interval: f = {fmt(best['fx'])} at {xn} = {fmt(best['x'])} "
                          f"({best['where']}). The methods found a local answer; start closer to that spot to reach it.")
             if best["kind"] == "edge":
                 trust.append("The best value is at the edge of the window, so the function may keep improving beyond it. "
@@ -576,25 +618,149 @@ def build_report(c):
     return "Optimum Finder: Summary Report", bottom, sections
 
 
+
+XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+
+def build_xlsx(c, title, bottom, sections):
+    """Excel workbook: Summary, one sheet per method (with charts), and the written report."""
+    from io import BytesIO
+    from openpyxl import Workbook
+    from openpyxl.chart import LineChart, Reference
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+
+    hdr_fill = PatternFill("solid", fgColor="0B4F3A")
+    hdr_font = Font(bold=True, color="FFFFFF")
+    band = PatternFill("solid", fgColor="F1F8F5")
+    thin = Side(style="thin", color="D5E5DD")
+    box = Border(left=thin, right=thin, top=thin, bottom=thin)
+
+    def clean(v):
+        if v is None:
+            return None
+        try:
+            return float(v) if math.isfinite(v) else None
+        except TypeError:
+            return v
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Summary"
+    ws["A1"] = "Optimum Finder: iteration export"
+    ws["A1"].font = Font(bold=True, size=16, color="0B2B22")
+    info = [("Function f(x)", sp.sstr(c["f_expr"])), ("Goal", c["goal"]), ("Interval [a, b]", f"[{fmt(c['a'])}, {fmt(c['b'])}]"),
+            ("Starting guess x0", c["x0"]), ("Fixed-point stride alpha", c["alpha"]), ("Tolerance", c["tol"]),
+            ("Max iterations", c["max_iter"])]
+    for i, (k, v) in enumerate(info, start=3):
+        ws.cell(i, 1, k).font = Font(bold=True)
+        ws.cell(i, 2, v).alignment = Alignment(horizontal="left")
+    r0 = 3 + len(info) + 1
+    for j, h in enumerate(["Method", "Iterations", "Answer x*", "f(x*)", "Type", "Status"], start=1):
+        cell = ws.cell(r0, j, h)
+        cell.fill, cell.font, cell.border = hdr_fill, hdr_font, box
+    for i, r in enumerate(c["runs"], start=r0 + 1):
+        vals = [r["name"], len(r["rows"]), clean(r["xstar"]), clean(c["fm"](r["xstar"])),
+                KIND_TXT[kind_of(c["f2m"](r["xstar"]))], r["code"].replace("maxiter", "out of steps")]
+        for j, v in enumerate(vals, start=1):
+            cell = ws.cell(i, j, v)
+            cell.border = box
+            if j in (3, 4):
+                cell.number_format = "0.0000000000"
+    rb = r0 + len(c["runs"]) + 2
+    ws.cell(rb, 1, "Bottom line").font = Font(bold=True)
+    ws.cell(rb + 1, 1, re.sub(r"\*\*", "", bottom)).alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(start_row=rb + 1, start_column=1, end_row=rb + 1, end_column=6)
+    ws.row_dimensions[rb + 1].height = 48
+    for col, w in zip("ABCDEF", [26, 16, 18, 18, 26, 16]):
+        ws.column_dimensions[col].width = w
+
+    for r in c["runs"]:
+        sh = wb.create_sheet(r["name"][:31])
+        for j, h in enumerate(COLS, start=1):
+            cell = sh.cell(1, j, h)
+            cell.fill, cell.font, cell.border = hdr_fill, hdr_font, box
+            cell.alignment = Alignment(horizontal="center")
+        for i, row in enumerate(r["rows"], start=2):
+            for j, v in enumerate(row, start=1):
+                cell = sh.cell(i, j, clean(v) if j > 1 else int(v))
+                cell.border = box
+                if i % 2 == 1:
+                    cell.fill = band
+                if j in (2, 3, 4, 5, 6):
+                    cell.number_format = "0.0000000000"
+                elif j == 7:
+                    cell.number_format = "0.00E+00"
+        for j in range(1, len(COLS) + 1):
+            sh.column_dimensions[get_column_letter(j)].width = 18
+        sh.freeze_panes = "A2"
+        n = len(r["rows"])
+        if n >= 2:
+            cats = Reference(sh, min_col=1, min_row=2, max_row=n + 1)
+            ch1 = LineChart()
+            ch1.title, ch1.height, ch1.width = "Position x_n by iteration", 7.5, 14
+            ch1.add_data(Reference(sh, min_col=2, min_row=1, max_row=n + 1), titles_from_data=True)
+            ch1.set_categories(cats)
+            ch1.x_axis.title, ch1.y_axis.title = "iteration", "x_n"
+            sh.add_chart(ch1, "I2")
+            ch2 = LineChart()
+            ch2.title, ch2.height, ch2.width = "Step size (log scale)", 7.5, 14
+            ch2.add_data(Reference(sh, min_col=7, min_row=1, max_row=n + 1), titles_from_data=True)
+            ch2.set_categories(cats)
+            ch2.y_axis.scaling.logBase = 10
+            ch2.x_axis.title, ch2.y_axis.title = "iteration", "step |dx|"
+            sh.add_chart(ch2, "I19")
+
+    rs = wb.create_sheet("Report")
+    rs["A1"] = title
+    rs["A1"].font = Font(bold=True, size=14)
+    rs["A2"] = "Bottom line: " + re.sub(r"\*\*", "", bottom)
+    rs["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+    row = 4
+    for head, items in sections:
+        rs.cell(row, 1, head).font = Font(bold=True, color="0B4F3A")
+        row += 1
+        for it in items:
+            rs.cell(row, 1, "• " + re.sub(r"\*\*", "", it)).alignment = Alignment(wrap_text=True, vertical="top")
+            rs.row_dimensions[row].height = 15 * (1 + len(it) // 110)
+            row += 1
+        row += 1
+    rs.column_dimensions["A"].width = 120
+    rs.row_dimensions[2].height = 34
+    buf = BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
 # ================================================================== PAGE
-st.set_page_config(page_title="Optimum Finder", page_icon="🎯", layout="wide")
+st.set_page_config(page_title="Optimum Finder", page_icon="📈", layout="wide")
 st.markdown(CSS, unsafe_allow_html=True)
 st.markdown(
-    """<div class="hero"><h1>🎯 Optimum Finder</h1>
-<p>Watch two classic numerical methods race to find the best (lowest or highest) value of a function.</p>
-<span class="chip">Newton-Raphson optimization</span><span class="chip">Fixed-point iteration</span>
-<span class="chip">Step-by-step playback</span><span class="chip">Auto-generated report</span></div>""",
+    """<div class="topbar"><div class="brand"><div class="logo">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+<div><b>Optimum Finder</b><span>Numerical optimization workspace</span></div></div>
+<div class="status"><i></i>1 variable · 2 methods</div></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+<div><div class="eyebrow"><em>✦</em>Numerical methods · Interactive lab</div>
+<div class="ttl">Optimum Finder</div>
+<div class="sub">Find where <b>f′(x) = 0</b>, then compare how Newton–Raphson and fixed-point iteration reach the answer.</div></div>
+<div class="pill">◎ &nbsp;Minimum or maximum</div></div>
+<div class="guide-h">Your three-step guide</div>
+<div class="gstep"><div class="gnum g1">1</div><div><b>Define your function</b><span>Start with an example or enter f(x).</span></div></div>
+<div class="gstep"><div class="gnum g2">2</div><div><b>Choose a goal and start</b><span>Set a minimum or maximum and an initial x₀.</span></div></div>
+<div class="gstep"><div class="gnum g3">3</div><div><b>Compare the steps</b><span>Read the charts, status, iteration table and report.</span></div></div>
+<hr class="rule">""",
     unsafe_allow_html=True)
 
-guide = st.toggle("💡 Show guidance tips", value=True, help="Turn off once you are comfortable with the app.")
+guide = st.toggle("Show guidance tips", value=True, help="Turn off once you are comfortable with the app.")
 tab_learn, tab_setup, tab_watch, tab_compare, tab_report = st.tabs(
-    ["📘 1 · Learn the basics", "⚙️ 2 · Set up & run", "🎬 3 · Watch it think", "📊 4 · Compare methods", "📝 5 · Summary report"])
+    ["Learn the basics", "Set up & run", "Watch it think", "Compare methods", "Summary report"])
 
 # ---------------------------------------------------------------- LEARN
 with tab_learn:
     st.markdown("### What is this app for?")
     st.markdown(
-        """<div class="analogy">🌫️ <b>Picture this:</b> you are standing on a hilly field in thick fog. You want to reach the
+        """<div class="analogy"><b>Picture this:</b> you are standing on a hilly field in thick fog. You want to reach the
 <b>lowest point</b> (cheapest, shortest, least waste) or the <b>highest point</b> (most profit, peak height). You
 can't see the whole field, but you can <i>feel the slope under your feet</i>.<br><br>
 At the very bottom of a valley or the very top of a hill, the ground is <b>flat</b>: the slope is zero.
@@ -603,13 +769,13 @@ So <b>finding an optimum = finding where the slope is zero</b>. Both methods in 
 
     c1, c2, c3 = st.columns(3)
     with c1:
-        st.markdown('<div class="card gold"><h4>📦 Cheapest can</h4>Which radius uses the <b>least metal</b> for a 1-litre can? '
+        st.markdown('<div class="card gold"><h4>Cheapest can</h4>Which radius uses the <b>least metal</b> for a 1-litre can? '
                     'Minimise a cost.</div>', unsafe_allow_html=True)
     with c2:
-        st.markdown('<div class="card gold"><h4>💰 Best production level</h4>How many units make the <b>most profit</b> before '
+        st.markdown('<div class="card gold"><h4>Best production level</h4>How many units make the <b>most profit</b> before '
                     'costs catch up? Maximise a gain.</div>', unsafe_allow_html=True)
     with c3:
-        st.markdown('<div class="card gold"><h4>🏀 Peak of a throw</h4>At what time is a ball at its <b>highest</b>? '
+        st.markdown('<div class="card gold"><h4>Peak of a throw</h4>At what time is a ball at its <b>highest</b>? '
                     'Maximise a height.</div>', unsafe_allow_html=True)
 
     explorer_slot = st.container()
@@ -618,24 +784,24 @@ So <b>finding an optimum = finding where the slope is zero</b>. Both methods in 
     m1, m2 = st.columns(2)
     with m1:
         st.markdown(
-            """<div class="card newton"><h4>🧭 Newton-Raphson: the smart hiker</h4>
+            """<div class="card newton"><h4>Newton-Raphson: the smart hiker</h4>
 <span class="eq">x<sub>new</sub> = x − f′(x) / f″(x)</span><br><br>
 Has a gadget that measures the <b>slope</b> <i>and</i> how sharply the ground <b>curves</b>. From that it sketches a
 <b>parabola</b> that hugs the ground under its feet and <b>jumps straight to the parabola's flat spot</b>.<br><br>
-✅ Extremely fast near the answer (the number of correct digits roughly doubles each step).<br>
-⚠️ Needs the curvature; if the ground is nearly straight it can fly off, and it can land on the <i>wrong kind</i> of flat spot
+<b>Strength:</b> Extremely fast near the answer (the number of correct digits roughly doubles each step).<br>
+<b>Watch out:</b> Needs the curvature; if the ground is nearly straight it can fly off, and it can land on the <i>wrong kind</i> of flat spot
 (a hilltop when you wanted a valley).</div>""", unsafe_allow_html=True)
     with m2:
         st.markdown(
-            """<div class="card fixed"><h4>🚶 Fixed-point iteration: the steady walker</h4>
+            """<div class="card fixed"><h4>Fixed-point iteration: the steady walker</h4>
 <span class="eq">x<sub>new</sub> = g(x) = x − α · f′(x)</span><br><br>
 Only feels the <b>slope</b>. Always takes a stride proportional to steepness: steep means a big step, gentle means a small step.
 The number <b>α</b> is the <b>stride length</b> you choose.<br><br>
-✅ Simple and safe when α is modest.<br>
-⚠️ Slow (a steady fraction of the distance each time); stride too long and you overshoot the valley and bounce
+<b>Strength:</b> Simple and safe when α is modest.<br>
+<b>Watch out:</b> Slow (a steady fraction of the distance each time); stride too long and you overshoot the valley and bounce
 back and forth, or even escape.</div>""", unsafe_allow_html=True)
     st.markdown(
-        """<div class="tip">🔗 <b>The connection:</b> Newton is just fixed-point iteration where the stride is chosen
+        """<div class="tip"><b>The connection:</b> Newton is just fixed-point iteration where the stride is chosen
 <i>cleverly and automatically</i>: α = 1 / f″(x). That is why the app lets you compare them: same goal, different strategy.</div>""",
         unsafe_allow_html=True)
 
@@ -661,15 +827,15 @@ back and forth, or even escape.</div>""", unsafe_allow_html=True)
 - **x\\* (the answer):** the x where the slope is zero, i.e. where the optimum sits.
 - **f(x\\*):** the best value itself (least metal, highest profit…).
 - **Type:** *minimum* = valley (curvature > 0), *maximum* = hilltop (curvature < 0).
-- **Status:** converged ✅, ran out of steps ⏱️, diverged 💥 or stopped ⛔.""")
+- **Status:** converged, out of steps, diverged or stopped.""")
     with r2:
         st.markdown(
-            """- **Star ⭐ on the graph:** each method's final answer.
+            """- **Star on the graph:** each method's final answer.
 - **Triangles ▼ ▲:** a separate scan of the whole interval marks every valley and hilltop, so you can check the methods.
 - **Table:** every iteration, just like your Excel version.
 - **Report tab:** the whole story in plain language, downloadable.""")
 
-    with st.expander("⚠️ Common pitfalls and what they teach you"):
+    with st.expander("Common pitfalls and what they teach you"):
         st.markdown(
             """- **Newton lands on a hilltop when you wanted a valley:** the start point was where the ground curves the wrong way. Pick x₀ nearer a valley.
 - **Fixed-point bounces or explodes:** α is too big. Keep α below 2 / |f″(x\\*)| (the report tells you the number).
@@ -677,7 +843,7 @@ back and forth, or even escape.</div>""", unsafe_allow_html=True)
 - **"Curvature ≈ 0":** Newton divides by f″, so it breaks on flat-curved spots such as the inflection of x³.
 - **Different starts, different answers:** perfectly normal for functions with several valleys. Use the experiment in the Compare tab.""")
 
-    with st.expander("📖 Glossary"):
+    with st.expander("Glossary"):
         st.markdown(
             """**Iteration:** one repeat of the update rule. **Converge:** the steps shrink and settle on an answer. **Diverge:** the steps blow up.
 **Stationary point:** where f′(x) = 0 (valley, hilltop, or flat shoulder). **Minimiser/maximiser:** the x that gives the lowest/highest f.
@@ -705,12 +871,12 @@ with tab_setup:
     st.markdown('<div class="stephead"><span class="stepno">1</span>Choose a story or type your function</div>',
                 unsafe_allow_html=True)
     if guide:
-        st.markdown('<div class="tip">💡 Pick a ready-made story to explore instantly, or choose <b>My own function</b>. '
+        st.markdown('<div class="tip">Pick a ready-made story to explore instantly, or choose <b>My own function</b>. '
                     'Choosing a story fills in sensible settings for every step below.</div>', unsafe_allow_html=True)
     s1, s2 = st.columns([1, 1.25])
     with s1:
         st.selectbox("Example story", list(PRESETS), key="preset", on_change=apply_preset)
-        input_mode = st.radio("How do you want to enter f(x)?", ["Type a formula", "Polynomial coefficients"], horizontal=True)
+        input_mode = st.segmented_control("How do you want to enter f(x)?", ["Type a formula", "Polynomial coefficients"], default="Type a formula") or "Type a formula"
         if input_mode == "Type a formula":
             st.text_input("f(x) =", key="expr", help="Examples: x^3 - 6x^2 + 9x + 1, sin(x) + x^2/5, exp(x) - 3x, 2*pi*x^2 + 2000/x")
         else:
@@ -729,7 +895,7 @@ with tab_setup:
         st.stop()
     with s2:
         preset_story = PRESETS[st.session_state["preset"]]["story"]
-        st.markdown(f'<div class="analogy">📖 {preset_story}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="analogy">{preset_story}</div>', unsafe_allow_html=True)
         st.latex("f(x) = " + sp.latex(f_expr))
         st.latex("f'(x) = " + sp.latex(f1_expr) + r"\qquad f''(x) = " + sp.latex(f2_expr))
         try:
@@ -743,7 +909,7 @@ with tab_setup:
 
     st.markdown('<div class="stephead"><span class="stepno">2</span>Choose the window to look through</div>', unsafe_allow_html=True)
     if guide:
-        st.markdown('<div class="tip">💡 This is the range of x-values drawn on the graphs, and the range scanned to double-check '
+        st.markdown('<div class="tip">This is the range of x-values drawn on the graphs, and the range scanned to double-check '
                     'the answer. Pick a range that comfortably contains the interesting bumps.</div>', unsafe_allow_html=True)
     w1, w2, w3 = st.columns([1, 1, 2])
     with w1:
@@ -754,12 +920,12 @@ with tab_setup:
     st.markdown('<div class="stephead"><span class="stepno">3</span>Tell the methods where to start and how carefully to walk</div>',
                 unsafe_allow_html=True)
     if guide:
-        st.markdown('<div class="tip">💡 <b>Starting guess</b> = where you land. <b>Stride α</b> = fixed-point\'s step size (Newton chooses '
+        st.markdown('<div class="tip"><b>Starting guess</b> = where you land. <b>Stride α</b> = fixed-point\'s step size (Newton chooses '
                     'its own). <b>Tolerance</b> = how tiny a step counts as "arrived".</div>', unsafe_allow_html=True)
     p1, p2, p3, p4 = st.columns(4)
     with p1:
-        st.radio("Goal", ["Minimum", "Maximum"], key="goal", horizontal=True,
-                 help="Valley (lowest value) or hilltop (highest value)?")
+        st.segmented_control("Goal", ["Minimum", "Maximum"], key="goal",
+                             help="Valley (lowest value) or hilltop (highest value)?")
         which = st.multiselect("Methods to run", ["Newton-Raphson", "Fixed-point"], default=["Newton-Raphson", "Fixed-point"])
     with p2:
         st.number_input("Starting guess x₀", key="x0", format="%.4f", help="Where the walk begins.")
@@ -774,7 +940,7 @@ with tab_setup:
     a, b = float(st.session_state["a"]), float(st.session_state["b"])
     x0, alpha = float(st.session_state["x0"]), float(st.session_state["alpha"])
     tol, max_iter = float(st.session_state["tol"]), int(st.session_state["max_iter"])
-    goal, xname, yname = st.session_state["goal"], st.session_state["xname"] or "x", st.session_state["yname"] or "f(x)"
+    goal, xname, yname = (st.session_state.get("goal") or "Minimum"), st.session_state["xname"] or "x", st.session_state["yname"] or "f(x)"
     maximize = goal == "Maximum"
     goal_word = goal.lower()
 
@@ -799,10 +965,14 @@ with tab_setup:
         r, xs_, code, msg = fixed_point(fm, f1m, f2m, x0, tol, max_iter, alpha, maximize)
         runs.append(dict(name="Fixed-point", rows=r, xstar=xs_, code=code, msg=msg))
     landmarks = find_stationary(f1_np, f1m, f2m, fm, a, b)
+    ctx = dict(f_expr=f_expr, a=a, b=b, x0=x0, alpha=alpha, tol=tol, max_iter=max_iter, goal=goal, xname=xname, yname=yname,
+               runs=runs, landmarks=landmarks, fm=fm, f2m=f2m)
+    title, bottom, sections = build_report(ctx)
+    xlsx_bytes = build_xlsx(ctx, title, bottom, sections)
 
     st.markdown('<div class="stephead"><span class="stepno">4</span>Read the results</div>', unsafe_allow_html=True)
     if guide:
-        st.markdown('<div class="tip">💡 Stars ⭐ are the methods\' answers. Triangles mark every valley ▼ and hilltop ▲ found by an '
+        st.markdown('<div class="tip">Stars are the methods\' answers. Triangles mark every valley (▼) and hilltop (▲) found by an '
                     'independent scan, so you can see whether the methods reached the one you wanted.</div>', unsafe_allow_html=True)
 
     both_ok = len(runs) == 2 and all(r["code"] == "converged" for r in runs)
@@ -814,8 +984,8 @@ with tab_setup:
         kind = kind_of(f2m(r["xstar"]))
         cls = "newton" if r["name"] == "Newton-Raphson" else "fixed"
         status_cls = "c-ok" if r["code"] == "converged" else "c-bad"
-        status_txt = {"converged": "✔ converged", "maxiter": "⏱ out of steps", "diverged": "💥 diverged", "failed": "⛔ stopped"}[r["code"]]
-        win = '<span class="chip2 c-win">🏆 fewest iterations</span>' if winner == r["name"] else ""
+        status_txt = {"converged": "Converged", "maxiter": "Out of steps", "diverged": "Diverged", "failed": "Stopped"}[r["code"]]
+        win = '<span class="chip2 c-win">Fewest iterations</span>' if winner == r["name"] else ""
         with col:
             st.markdown(
                 f"""<div class="card {cls}"><h4>{r['name']}</h4>
@@ -827,21 +997,23 @@ with tab_setup:
 <div style="margin-top:8px;font-size:.88rem;color:#4A5568">{html_lib.escape(r['msg'])}</div></div>""", unsafe_allow_html=True)
             want = "min" if not maximize else "max"
             if r["code"] == "converged" and kind in ("min", "max") and kind != want:
-                st.markdown(f'<div class="warn">⚠️ You asked for a <b>{goal_word}</b> but this method settled on a '
+                st.markdown(f'<div class="warn">Caution: You asked for a <b>{goal_word}</b> but this method settled on a '
                             f'<b>{KIND_TXT[kind]}</b>. Try another starting guess (see the triangles on the graph).</div>',
                             unsafe_allow_html=True)
     st.plotly_chart(main_figure(f_np, a, b, runs, landmarks, xname, yname), width="stretch")
-    with st.expander("📋 Iteration tables (same as your Excel sheet)"):
+    st.download_button("Download iterations as Excel (.xlsx)", xlsx_bytes, "optimum_finder_iterations.xlsx", XLSX_MIME,
+                       key="xlsx_setup")
+    with st.expander("Iteration tables (same as your Excel sheet)"):
         tabs_t = st.tabs([r["name"] for r in runs])
         for tt, r in zip(tabs_t, runs):
             with tt:
                 st.dataframe(to_df(r["rows"]), width="stretch", hide_index=True)
-    st.markdown('<div class="good">➡️ Next: open <b>🎬 Watch it think</b> to see each step play out, <b>📊 Compare</b> to see which '
-                'method wins and why, and <b>📝 Summary report</b> for a plain-language write-up.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="good">Next: open <b>Watch it think</b> to see each step play out, <b>Compare</b> to see which '
+                'method wins and why, and <b>Summary report</b> for a plain-language write-up.</div>', unsafe_allow_html=True)
 
 # -------------------------------------------------- slope explorer (Learn)
 with explorer_slot:
-    st.markdown("### 🔬 Try it: feel the slope")
+    st.markdown("### Try it: feel the slope")
     st.markdown("Drag the slider to walk along **your** current function. Notice the slope (the gold line) flattens out at "
                 "every valley and hilltop. That flat spot is exactly what both methods are looking for.")
     xe = st.slider("Position x", float(a), float(b), float(min(max(x0, a), b)), step=float((b - a) / 300), key="explore_x")
@@ -864,7 +1036,7 @@ with explorer_slot:
     st.plotly_chart(style(fig_e, xname, yname, 360), width="stretch")
     if math.isfinite(d1e):
         if abs(d1e) < 0.03 * (scale or 1):
-            st.markdown(f'<div class="good">🎯 Slope ≈ <b>{fmt(d1e, 3)}</b>: the ground is flat here, so this is a candidate optimum '
+            st.markdown(f'<div class="good">Slope ≈ <b>{fmt(d1e, 3)}</b>: the ground is flat here, so this is a candidate optimum '
                         f'({KIND_TXT[kind_of(d2e)]}).</div>', unsafe_allow_html=True)
         else:
             down_dir, up_dir = ("right", "left") if d1e < 0 else ("left", "right")
@@ -874,9 +1046,9 @@ with explorer_slot:
 
 # ---------------------------------------------------------------- WATCH
 with tab_watch:
-    st.markdown("### 🎬 Watch each method think, one step at a time")
+    st.markdown("### Watch each method think, one step at a time")
     if guide:
-        st.markdown('<div class="tip">💡 Pick a method, then drag the slider (or press ▶ Play). The <b>solid dot</b> is where the walker '
+        st.markdown('<div class="tip">Pick a method, then drag the slider (or press ▶ Play). The <b>solid dot</b> is where the walker '
                     'stands, the <b>gold line</b> is the slope under its feet, the <b>hollow dot and arrow</b> show where it goes next. '
                     'For Newton, the <b>dashed parabola</b> is the bowl-shaped model it jumps to the bottom of.</div>', unsafe_allow_html=True)
     wm = st.radio("Method", [r["name"] for r in runs], horizontal=True, key="watch_method")
@@ -917,7 +1089,7 @@ with tab_watch:
 
 # -------------------------------------------------------------- COMPARE
 with tab_compare:
-    st.markdown("### 📊 Compare the methods")
+    st.markdown("### Compare the methods")
     if len(runs) == 2:
         n1, n2 = len(runs[0]["rows"]), len(runs[1]["rows"])
         bar = go.Figure(go.Bar(x=[r["name"] for r in runs], y=[len(r["rows"]) for r in runs],
@@ -929,7 +1101,7 @@ with tab_compare:
         with cb2:
             st.plotly_chart(convergence_figure(runs), width="stretch")
         if guide:
-            st.markdown('<div class="tip">💡 <b>Reading the right-hand chart:</b> each dot is the size of a step. A line that plunges '
+            st.markdown('<div class="tip"><b>Reading the right-hand chart:</b> each dot is the size of a step. A line that plunges '
                         'steeply (Newton) is <i>quadratic</i> convergence; a gentle, straight-ish slope (fixed-point) is <i>linear</i> '
                         'convergence. Lower means closer to the answer.</div>', unsafe_allow_html=True)
     else:
@@ -937,7 +1109,7 @@ with tab_compare:
 
     fp_run = next((r for r in runs if r["name"] == "Fixed-point"), None)
     if fp_run is not None and fp_run["rows"]:
-        st.markdown("#### 🕸️ Cobweb diagram: the fixed-point walk")
+        st.markdown("#### Cobweb diagram: the fixed-point walk")
         if guide:
             st.markdown('<div class="analogy">Start on the diagonal at x₀, go <b>up/down</b> to the curve g(x) (that gives the next x), '
                         'then go <b>sideways</b> to the diagonal again. A web that spirals <b>inward</b> converges; one that spirals '
@@ -945,7 +1117,7 @@ with tab_compare:
         st.plotly_chart(cobweb_figure(f1m, a, b, x0, alpha, maximize, fp_run["rows"], xname), width="stretch")
 
     cap = min(max_iter, 200)
-    st.markdown("#### 🧪 Experiment A: how much does the stride α matter?")
+    st.markdown("#### Experiment A: how much does the stride α matter?")
     ref = next((r["xstar"] for r in runs if r["code"] == "converged"), None)
     d2_ref = f2m(ref) if ref is not None else float("nan")
     if ref is not None and math.isfinite(d2_ref) and abs(d2_ref) > 1e-9:
@@ -975,11 +1147,11 @@ with tab_compare:
     else:
         st.info("This experiment needs a converged answer with non-zero curvature. Adjust the settings so one method converges.")
 
-    st.markdown("#### 🧪 Experiment B: does the starting point matter?")
+    st.markdown("#### Experiment B: does the starting point matter?")
     if guide:
         st.markdown('<div class="analogy">We started each method from 61 different places across your window and plotted where it ended up. '
                     'A flat line means "always reaches the same answer". Steps mean different starts reach different valleys/hilltops. '
-                    '✖ marks starts that failed to converge.</div>', unsafe_allow_html=True)
+                    'Crosses mark starts that failed to converge.</div>', unsafe_allow_html=True)
     starts = np.linspace(a, b, 61)
     sb = go.Figure()
     for lm in landmarks:
@@ -1010,10 +1182,7 @@ with tab_compare:
 
 # --------------------------------------------------------------- REPORT
 with tab_report:
-    st.markdown("### 📝 Summary report")
-    ctx = dict(f_expr=f_expr, a=a, b=b, x0=x0, alpha=alpha, tol=tol, max_iter=max_iter, goal=goal, xname=xname, yname=yname,
-               runs=runs, landmarks=landmarks, fm=fm, f2m=f2m)
-    title, bottom, sections = build_report(ctx)
+    st.markdown("### Summary report")
     st.markdown(f'<div class="card gold"><div class="lbl">Bottom line</div><div style="font-size:1.12rem;font-weight:600;margin-top:4px">'
                 f'{md_inline_to_html(bottom)}</div></div>', unsafe_allow_html=True)
     for head, items in sections:
@@ -1023,10 +1192,11 @@ with tab_report:
     md_text = report_to_markdown(title, bottom, sections)
     html_text = report_to_html(title, bottom, sections)
     all_df = pd.concat([to_df(r["rows"]).assign(method=r["name"]) for r in runs], ignore_index=True)
-    d1_, d2_, d3_ = st.columns(3)
-    d1_.download_button("⬇️ Report (HTML, printable)", html_text, "optimum_finder_report.html", "text/html", width="stretch")
-    d2_.download_button("⬇️ Report (Markdown)", md_text, "optimum_finder_report.md", "text/markdown", width="stretch")
-    d3_.download_button("⬇️ All iterations (CSV)", all_df.to_csv(index=False), "iterations.csv", "text/csv", width="stretch")
+    d1_, d2_, d3_, d4_ = st.columns(4)
+    d1_.download_button("Report (HTML, printable)", html_text, "optimum_finder_report.html", "text/html", width="stretch")
+    d2_.download_button("Report (Markdown)", md_text, "optimum_finder_report.md", "text/markdown", width="stretch")
+    d3_.download_button("Iterations (Excel .xlsx)", xlsx_bytes, "optimum_finder_iterations.xlsx", XLSX_MIME, width="stretch")
+    d4_.download_button("Iterations (CSV)", all_df.to_csv(index=False), "iterations.csv", "text/csv", width="stretch")
 
 st.markdown("<div style='text-align:center;color:#8A94A6;margin:26px 0 6px 0;font-size:.85rem'>Built with Streamlit · SymPy · Plotly</div>",
             unsafe_allow_html=True)
