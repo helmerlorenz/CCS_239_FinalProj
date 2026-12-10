@@ -143,6 +143,4 @@ The function is not defined at x₀ (for example `log(x)` at a negative x). Choo
 - Fixed-point: lower α, or raise the maximum iterations
 - Newton-Raphson: start closer to a valley or hilltop shown on the graph
 
-## Notes
 
-Formulas typed into the app are evaluated on your computer. Use it locally or in class; do not host it on a public server.
